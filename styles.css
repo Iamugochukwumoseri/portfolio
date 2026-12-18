@@ -1,0 +1,222 @@
+/* ==========================================================
+   natevisuals portfolio: styles
+   Sections: 1 Tokens · 2 Base · 3 Header · 4 Hero · 5 Buttons
+             6 Project cards · 6b Tech stack · 7 Contact · 8 Social · 9 Footer
+   To rebrand, change the colours and font in section 1 only.
+   ========================================================== */
+
+/* 1. TOKENS ------------------------------------------------ */
+:root {
+  --bg:     #f2f4f7;   /* page background */
+  --ink:    #101826;   /* main text */
+  --muted:  #5b6675;   /* secondary text */
+  --line:   #d5dae2;   /* borders */
+  --card:   #ffffff;   /* card background */
+  --accent: #2f4bff;   /* buttons, logo, links on hover */
+
+  --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-syriac: "Noto Sans Syriac", "Estrangelo Edessa", "Segoe UI Historic", serif;
+
+  --radius: 12px;
+  --page-width: 1040px;
+}
+
+/* Dark mode: same names, different values */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:     #0e141d;
+    --ink:    #eef1f6;
+    --muted:  #9aa5b5;
+    --line:   #243040;
+    --card:   #161e2a;
+    --accent: #7b8dff;
+  }
+}
+
+/* 2. BASE -------------------------------------------------- */
+*            { box-sizing: border-box; }
+html         { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.55;
+}
+a            { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+h1 {
+  font-size: clamp(2.2rem, 6.5vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin: 0 0 20px;
+  max-width: 20ch;
+}
+h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 24px; }
+
+.wrap  { max-width: var(--page-width); margin: 0 auto; padding: 0 20px; }
+.lead  { font-size: 1.15rem; color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
+
+/* 3. HEADER + LOGO ---------------------------------------- */
+.site-header {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+/* The "nܛ" badge */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  margin-right: 10px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  direction: ltr;           /* keeps "n" before "ܛ" even though Syriac is right-to-left */
+  unicode-bidi: isolate;
+}
+.mark .syr { font-family: var(--font-syriac); font-weight: 700; font-size: 1.25em; }
+
+/* 4. HERO -------------------------------------------------- */
+.hero    { padding: 56px 0 40px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 5. BUTTONS ----------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--accent);
+  color: #fff;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+/* 6. PROJECT CARDS ---------------------------------------- */
+.work { padding: 32px 0 48px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 28px;
+}
+.project         { display: block; text-decoration: none; }
+.project h3      { margin: 14px 0 2px; font-size: 1.2rem; }
+.project p       { margin: 0; color: var(--muted); }
+
+/* The browser-window frame around each screenshot */
+.frame {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+  transition: transform 0.2s;
+}
+a.project:hover .frame { transform: translateY(-4px); }   /* lift only on clickable cards */
+
+.frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.frame-bar i    { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.frame-bar span { margin-left: 8px; }
+
+/* Screenshot area. The text shows until the image loads, or if it's missing. */
+.shot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--line), var(--card));
+}
+.shot b   { font-size: 1.4rem; letter-spacing: -0.02em; }
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* 6b. TECH STACK ------------------------------------------ */
+.stack      { padding: 8px 0 48px; }
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stack-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 600;
+}
+.stack-list svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+
+/* 7. CONTACT ----------------------------------------------- */
+.contact { padding: 48px 0 64px; border-top: 1px solid var(--line); }
+.links   { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.pill {
+  padding: 12px 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pill--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* 8. SOCIAL ICONS ------------------------------------------ */
+.social { display: flex; gap: 12px; margin-top: 20px; }
+.social a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: border-color 0.2s, color 0.2s;
+}
+.social a:hover { border-color: var(--accent); color: var(--accent); }
+.social svg     { width: 22px; height: 22px; }
+
+/* 9. FOOTER + MOTION --------------------------------------- */
+.site-footer { padding: 0 0 32px; color: var(--muted); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
